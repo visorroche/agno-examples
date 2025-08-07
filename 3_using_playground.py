@@ -1,6 +1,6 @@
 from agno.agent import Agent
 from agno.models.openai import OpenAIChat
-from agno.playground import Playground, serve_playground_app
+from agno.playground import Playground
 
 from dotenv import load_dotenv
 load_dotenv()
@@ -18,14 +18,14 @@ def celsius_to_fahrenheit(celsius: float) -> float:
     return (celsius * 9/5) + 32
 
 agent = Agent(
+    name="Conversor de temperatura",
     model=OpenAIChat(id="gpt-4.1-mini"),
     tools=[celsius_to_fahrenheit],
     #debug_mode=True
 )
 
-app = Playground(agents=[
-    agent
-]).get_app()
+playground_app = Playground(agents=[agent])
+app = playground_app.get_app()
 
 if __name__ == "__main__":
-    serve_playground_app("3_using_playground:app", reload=True)
+    playground_app.serve("3_using_playground:app", reload=True)

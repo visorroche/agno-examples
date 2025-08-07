@@ -5,13 +5,18 @@ Para iniciar rode
 pip install uv
 ```
 
-Para iniciar um projeto uv
+Se está clonando esse projeto pode só rodar
+```
+uv pip install
+```
+
+Se estiver iniciando um projeto novo pode iniciar um projeto uv
 ```
 uv init
 uv venv
 ```
 
-Para instalar as dependencias
+E adicionar as dependencias conforme a necessidade
 ```
 uv add agno
 uv add python-dotenv
